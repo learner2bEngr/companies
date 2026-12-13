@@ -1,0 +1,31 @@
+# Copyright (c) 2021 Nordic Semiconductor ASA
+# SPDX-License-Identifier: Apache-2.0
+
+manifest:
+  self:
+    west-commands: scripts/west-commands.yml
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    - name: thingset
+      url-base: https://github.com/ThingSet      
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: 04de43b1a119665532b6b2a0c6bbcbefd47eb7d6
+      import:
+        # By using name-allowlist we can clone only the modules that are
+        # strictly needed by the application.
+        name-allowlist:
+          - cmsis      # required by the ARM port
+          - hal_stm32  # required by the nucleo_f302r8 board (STM32 based)
+          - lvgl
+          - fatfs
+          - mcuboot
+    - name: thingset-zephyr-sdk
+      remote: thingset
+      revision: 631ffe524a5aeba34019715bbbd3c9185f7902d1
+      path: modules/thingset-zephyr-sdk
+      import: true

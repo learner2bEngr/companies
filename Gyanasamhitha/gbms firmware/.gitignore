@@ -1,0 +1,21 @@
+# editors
+.vscode
+*.swp
+*~
+
+# python
+.venv
+
+# build
+/build*
+/twister-out*
+
+__pycache__/
+
+# code-workspace
+zephyr.code-workspace
+zephyr_windows.code-workspace
+zephyr_linux.code-workspace
+
+#openocd folder need not to change
+/debug*
