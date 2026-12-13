@@ -1,0 +1,5 @@
+FILE(GLOB sol_srcs *.c)
+# add_subdirectory(algorithms/soc/ekf)
+zephyr_include_directories(algorithms/soc)
+zephyr_include_directories(algorithms/soh)
+target_sources(app PRIVATE ${sol_srcs})

@@ -1,0 +1,20 @@
+/{
+    bq76952_pins {
+        compatible = "gpio-keys";
+        alert_pin: alert_pin {
+            label = "BQ76952_ALERT";
+            gpios = <&gpiof 2 GPIO_ACTIVE_HIGH>;
+            zephyr,code = <INPUT_KEY_0>;
+        };
+    };
+
+    aliases {
+        alertpin = &alert_pin;
+    };
+};
+
+&i2c2{
+	pinctrl-0 = <&i2c2_scl_pf1 &i2c2_sda_pf0>;
+	pinctrl-names = "default";
+	status = "okay";
+    };

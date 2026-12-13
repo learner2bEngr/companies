@@ -1,0 +1,17 @@
+# Copyright (c) 2021 Nordic Semiconductor ASA
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  An aht10 that reads the GPIO level defined in input-gpios. The
+  purpose of this sensor is to demonstrate how to create out-of-tree drivers.
+
+  Example definition in devicetree:
+
+    aht10 {
+        compatible = "asair,aht10";
+    };
+
+compatible: "asair,aht10"
+
+include: [sensor-device.yaml, i2c-device.yaml]
+
